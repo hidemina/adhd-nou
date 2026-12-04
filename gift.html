@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>気合いゼロで回る「段取り・先延ばし・気疲れ」仕組み化 5大無料キット</title>
+<style>
+  :root {
+    --bg: #f6f3ec;
+    --surface: #ffffff;
+    --surface-soft: #eef2ec;
+    --ink: #1f2a24;
+    --muted: #5a6860;
+    --accent: #2f5d46;
+    --accent-dark: #214533;
+    --accent-light: #dfeae3;
+    --border: #ddd8cc;
+    --radius: 16px;
+    --shadow: 0 8px 28px rgba(31, 42, 36, 0.06);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 80px; }
+  header.hero {
+    background: linear-gradient(150deg, #244736 0%, #34654d 100%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 32px 24px 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    background: rgba(255,255,255,0.16);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  header.hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(22px, 5vw, 30px);
+    line-height: 1.38;
+  }
+  header.hero p { margin: 0; font-size: 14px; color: rgba(255,255,255,0.88); }
+  .notice {
+    margin-top: 14px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.78);
+    border-top: 1px solid rgba(255,255,255,0.18);
+    padding-top: 10px;
+  }
+  nav.toc {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  nav.toc a {
+    display: block;
+    text-decoration: none;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: transform .15s, border-color .15s;
+  }
+  nav.toc a span { display: block; font-size: 11px; color: var(--accent); font-weight: 700; }
+  nav.toc a:hover { transform: translateY(-2px); border-color: var(--accent); }
+  section.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+  }
+  .sec-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  section.card h2 {
+    margin: 0 0 8px;
+    font-size: clamp(19px, 4.2vw, 23px);
+    line-height: 1.4;
+  }
+  .lead { margin: 0 0 18px; font-size: 14px; color: var(--muted); }
+  .prompt-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: #fcfbf8;
+  }
+  .prompt-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .prompt-title { font-weight: 700; font-size: 15px; }
+  .btn {
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .btn:hover { background: var(--accent-dark); }
+  .btn-sub {
+    background: var(--surface-soft);
+    color: var(--accent-dark);
+    border: 1px solid #c9d9cf;
+  }
+  .btn-sub:hover { background: #dde8e1; }
+  pre.prompt-box {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: inherit;
+    font-size: 13.5px;
+    background: #fff;
+    border: 1px solid #ebe6dc;
+    border-radius: 10px;
+    padding: 12px;
+    color: #243029;
+  }
+  .scene-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+  }
+  .scene-box {
+    background: #fcfbf8;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .scene-box h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    color: var(--accent-dark);
+    border-bottom: 2px solid var(--accent-light);
+    padding-bottom: 6px;
+  }
+  label.chk {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 13.5px;
+    padding: 6px 4px;
+    cursor: pointer;
+    border-radius: 8px;
+  }
+  label.chk:hover { background: rgba(47,93,70,0.05); }
+  label.chk input { margin-top: 4px; accent-color: var(--accent); width: 17px; height: 17px; flex: 0 0 auto; }
+  label.chk input:checked + span { text-decoration: line-through; color: var(--muted); }
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  .field input, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #fff;
+    color: var(--ink);
+  }
+  .timeline {
+    background: var(--surface-soft);
+    border-radius: 12px;
+    padding: 14px 16px;
+    border: 1px solid #cfe0d5;
+  }
+  .tl-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dashed #c5d6cb;
+    font-size: 14px;
+  }
+  .tl-row:last-child { border-bottom: none; }
+  .tl-time { font-weight: 800; font-size: 17px; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+  .reset-step {
+    background: #fcfbf8;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+  }
+  .reset-step strong { display: block; font-size: 14px; color: var(--accent-dark); margin-bottom: 6px; }
+  .result-box {
+    margin-top: 14px;
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--surface-soft);
+    border: 1px solid #c5d9cd;
+    font-size: 14px;
+  }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding-top: 10px;
+  }
+  @media print {
+    body { background: #fff; }
+    nav.toc, .btn, .actions { display: none !important; }
+    section.card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div style="margin-bottom:10px;"><a href="./" style="color:#ffd02b; font-size:12.5px; font-weight:800; text-decoration:none;">← 全31本読み放題メンバーシップLPへ戻る</a></div>
+    <span class="eyebrow">LINE登録者さま限定・5大無料キット</span>
+    <h1>気合いゼロで回る<br>「段取り・先延ばし・気疲れ」仕組み化キット</h1>
+    <p>全部いっぺんにやらなくて大丈夫です。まずは一番ラクにしたい「1つだけ」選んで、今日3分だけ試してみてください。</p>
+    <div class="notice">※ 本キットは医療行為・診断・治療を目的としたものではなく、忘れ物・段取り・時間管理・気疲れを軽くするための生活の工夫とAI活用手順をまとめた実用資料です。</div>
+  </header>
+
+  <nav class="toc" aria-label="目次">
+    <a href="#kit5"><span>最初に5分</span>05｜15項目セルフ点検</a>
+    <a href="#kit1"><span>コピペOK</span>01｜AIプロンプト10選</a>
+    <a href="#kit2"><span>物理チェック</span>02｜3場面チェック表</a>
+    <a href="#kit3"><span>自動計算</span>03｜逆算タイムブロック</a>
+    <a href="#kit4"><span>3分ワーク</span>04｜頭のリセットカード</a>
+  </nav>
+
+  <!-- 特典05を最初に使いやすいよう配置案内 -->
+  <section class="card" id="kit5">
+    <span class="sec-tag">特典 05｜まずはここから（5分）</span>
+    <h2>生活の仕組み化 15項目セルフ点検リスト</h2>
+    <p class="lead">いま一番消耗している項目にチェックを入れてください。チェックが多いカテゴリが「最初に仕組み化すると一番ラクになる1箇所」です。</p>
+
+    <div class="scene-grid" id="diag-grid">
+      <div class="scene-box">
+        <h3>A. 頭の中・先延ばし（AI丸投げ向き）</h3>
+        <label class="chk"><input type="checkbox" data-cat="A" /><span>やるべきことが多すぎて、何から手をつけるか固まる</span></label>
+        <label class="chk"><input type="checkbox" data-cat="A" /><span>カレンダーやメモに書いたのに、見返すのを忘れる</span></label>
+        <label class="chk"><input type="checkbox" data-cat="A" /><span>タスク管理アプリや手帳が3日〜1週間で止まる</span></label>
+        <label class="chk"><input type="checkbox" data-cat="A" /><span>メールや連絡の返信文を考えるのが重くて後回しになる</span></label>
+        <label class="chk"><input type="checkbox" data-cat="A" /><span>やりかけの作業が2つ3つ同時に散らかっている</span></label>
+      </div>
+      <div class="scene-box">
+        <h3>B. 持ち物・時間感覚（物理＆逆算向き）</h3>
+        <label class="chk"><input type="checkbox" data-cat="B" /><span>出かける直前に鍵・財布・充電ケーブルを探しがち</span></label>
+        <label class="chk"><input type="checkbox" data-cat="B" /><span>遅刻が怖くて早すぎる時刻に支度が終わり、何も手につかない</span></label>
+        <label class="chk"><input type="checkbox" data-cat="B" /><span>逆に「まだ大丈夫」と思っているうちに出発5分前になる</span></label>
+        <label class="chk"><input type="checkbox" data-cat="B" /><span>家の定位置が曖昧で、置いた場所を毎回忘れる</span></label>
+        <label class="chk"><input type="checkbox" data-cat="B" /><span>夜ふかしや寝支度の先延ばしで朝がギリギリになる</span></label>
+      </div>
+      <div class="scene-box">
+        <h3>C. 気疲れ・切り替え（リセットカード向き）</h3>
+        <label class="chk"><input type="checkbox" data-cat="C" /><span>軽く注意された一言が頭の中で何時間も回り続ける</span></label>
+        <label class="chk"><input type="checkbox" data-cat="C" /><span>小さなミスをすると「自分は全部ダメだ」と落ち込む</span></label>
+        <label class="chk"><input type="checkbox" data-cat="C" /><span>予定が1つ入っているだけで、その日ずっと落ち着かない</span></label>
+        <label class="chk"><input type="checkbox" data-cat="C" /><span>人の機嫌や空気が気になり、帰宅後に動けなくなる</span></label>
+        <label class="chk"><input type="checkbox" data-cat="C" /><span>「次こそ気をつける」と決めて崩れる自己嫌悪ループがある</span></label>
+      </div>
+    </div>
+    <div class="result-box" id="diag-result">チェックを入れると、最初に試すとラクになりやすい特典を自動で表示します。</div>
+    <div class="actions">
+      <button class="btn btn-sub" type="button" onclick="resetDiag()">点検をリセット</button>
+      <button class="btn btn-sub" type="button" onclick="window.print()">印刷 / PDF保存</button>
+    </div>
+  </section>
+
+  <!-- 特典01 -->
+  <section class="card" id="kit1">
+    <span class="sec-tag">特典 01｜コピペしてAIに貼るだけ</span>
+    <h2>頭の中を30秒で整理する「音声・メモ丸投げAIプロンプト10選」</h2>
+    <p class="lead">無料のAIチャット（ChatGPT / Gemini / Claude等）にそのまま貼り付けて使います。整理する体力を使わず「次の1手」だけAIに出させてください。</p>
+    <div id="prompt-list"></div>
+  </section>
+
+  <!-- 特典02 -->
+  <section class="card" id="kit2">
+    <span class="sec-tag">特典 02｜記憶力に頼らない</span>
+    <h2>朝・外出・就寝「3場面 物理チェックシート」</h2>
+    <p class="lead">チェック状態はこのスマホに自動保存されます。毎朝・外出前にタップして確認し、終わったらリセットして繰り返し使えます。</p>
+    <div class="scene-grid" id="routine-grid">
+      <div class="scene-box">
+        <h3>1. 朝いちばん（3分）</h3>
+        <label class="chk"><input type="checkbox" data-r="m1" /><span>コップ1杯の水を飲む</span></label>
+        <label class="chk"><input type="checkbox" data-r="m2" /><span>今日の予定を「時刻の早い順」に1回だけ見る</span></label>
+        <label class="chk"><input type="checkbox" data-r="m3" /><span>今日これだけ終わればOKな1個を決める</span></label>
+        <label class="chk"><input type="checkbox" data-r="m4" /><span>家を出る時刻の15分前にアラームを置く</span></label>
+      </div>
+      <div class="scene-box">
+        <h3>2. 外出まえ（玄関で30秒）</h3>
+        <label class="chk"><input type="checkbox" data-r="o1" /><span>スマホ・鍵・財布（ICカード）が定位置にある</span></label>
+        <label class="chk"><input type="checkbox" data-r="o2" /><span>充電ケーブル／モバイルバッテリー・イヤホン</span></label>
+        <label class="chk"><input type="checkbox" data-r="o3" /><span>今日の用事の必須物（書類・薬・傘など）</span></label>
+        <label class="chk"><input type="checkbox" data-r="o4" /><span>火の元・エアコン・施錠を確認</span></label>
+      </div>
+      <div class="scene-box">
+        <h3>3. 寝るまえ（翌朝を助ける2分）</h3>
+        <label class="chk"><input type="checkbox" data-r="n1" /><span>鍵・財布・イヤホンを玄関トレーへ戻す</span></label>
+        <label class="chk"><input type="checkbox" data-r="n2" /><span>スマホを充電ケーブルに挿す</span></label>
+        <label class="chk"><input type="checkbox" data-r="n3" /><span>明日着る服とカバンを1か所に寄せる</span></label>
+        <label class="chk"><input type="checkbox" data-r="n4" /><span>頭に残っている用事をメモ1行に吐き出す</span></label>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-sub" type="button" onclick="resetRoutine()">チェックをすべて外す</button>
+    </div>
+  </section>
+
+  <!-- 特典03 -->
+  <section class="card" id="kit3">
+    <span class="sec-tag">特典 03｜自動計算ツールつき</span>
+    <h2>「遅刻が怖い／ギリギリになる」を整える 逆算タイムブロック型</h2>
+    <p class="lead">約束の時刻と移動・準備時間を入れるだけで、「何時まで自由にしていいか」「何時に支度を始めるか」を自動で区切ります。</p>
+    <div class="calc-grid">
+      <div class="field">
+        <label for="t-target">約束の時刻</label>
+        <input id="t-target" type="time" value="14:00" />
+      </div>
+      <div class="field">
+        <label for="t-move">移動時間（分）</label>
+        <input id="t-move" type="number" min="0" max="300" value="25" />
+      </div>
+      <div class="field">
+        <label for="t-prep">身支度・準備（分）</label>
+        <input id="t-prep" type="number" min="0" max="180" value="30" />
+      </div>
+      <div class="field">
+        <label for="t-buf">安心バッファ（分）</label>
+        <input id="t-buf" type="number" min="0" max="60" value="10" />
+      </div>
+    </div>
+    <div class="timeline" id="tl-out"></div>
+  </section>
+
+  <!-- 特典04 -->
+  <section class="card" id="kit4">
+    <span class="sec-tag">特典 04｜しんどい夜の3分ワーク</span>
+    <h2>ひとことで心が重くなった夜に開く「頭のリセット手順カード」</h2>
+    <p class="lead">入力内容は外部へ送信されません（あなたのブラウザ内だけで動きます）。頭の中でぐるぐるする言葉を、外に出して終わらせるための3ステップです。</p>
+
+    <div class="reset-step">
+      <strong>STEP 1｜起きた「事実」だけ1行で書く（相手の気持ちの推測は入れない）</strong>
+      <textarea id="r-fact" rows="2" placeholder="例：上司から『この資料の数字を直して』と1回言われた"></textarea>
+    </div>
+    <div class="reset-step">
+      <strong>STEP 2｜頭の中で勝手に付け足した「ストーリー」を書き出す</strong>
+      <textarea id="r-story" rows="2" placeholder="例：きっと呆れられた、自分は仕事ができないと思われたに違いない"></textarea>
+    </div>
+    <div class="reset-step">
+      <strong>STEP 3｜明日の自分がやる「たった1つの小さな行動」だけ決めて、今夜は終了</strong>
+      <textarea id="r-next" rows="2" placeholder="例：明日の朝9時に数字を1か所だけ直して送る。今夜はお風呂に入って寝る"></textarea>
+    </div>
+    <div class="actions">
+      <button class="btn" type="button" onclick="copyReset()">整理メモをコピーする</button>
+      <button class="btn btn-sub" type="button" onclick="clearReset()">書き出した内容を消して終わる</button>
+    </div>
+  </section>
+
+  <section class="card" style="background: linear-gradient(145deg, #163a2b 0%, #245c44 100%); color: #fff; border: none;">
+    <span class="sec-tag" style="background: #ffd02b; color: #16241d;">NEXT STEP｜初月無料で全部読めます</span>
+    <h2 style="color: #fff;">有料note全31本（単品合計7.8万円超）すべて読み放題メンバーシップ</h2>
+    <p class="lead" style="color: rgba(255,255,255,0.9);">無料キットで「仕組みにするとラクになる」感覚がつかめたら、仕事・段取り・RSD対策・話題の「ADHD脳×Claude Code日常自動化」まで全31本が月額¥1,000（初月無料・いつでも退会OK）で全部読めるメンバーシップを覗いてみてください。</p>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 14px 0 18px;">
+      <a href="https://note.com/adhd_nou/n/nfa0a21c3fa07" target="_blank" rel="noopener" style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.22); border-radius:12px; padding:12px; color:#fff; text-decoration:none; font-size:13px;">
+        <strong style="color:#ffd02b; display:block; margin-bottom:4px;">★ 新作 #31（図解5枚・1.4万字）</strong>
+        ADHD脳がClaude Codeに丸投げする自動化術（¥2,980 → 読み放題）
+      </a>
+      <a href="https://note.com/adhd_nou/n/nf81b5f0ddb4b" target="_blank" rel="noopener" style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.22); border-radius:12px; padding:12px; color:#fff; text-decoration:none; font-size:13px;">
+        <strong style="color:#ffd02b; display:block; margin-bottom:4px;">★ 定番 #01（図解5枚・1.1万字）</strong>
+        「気合いゼロ」で毎日が回るADHD脳の仕組み化大全（¥3,480 → 読み放題）
+      </a>
+      <a href="https://note.com/adhd_nou/n/nbe35965af1fc" target="_blank" rel="noopener" style="background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.22); border-radius:12px; padding:12px; color:#fff; text-decoration:none; font-size:13px;">
+        <strong style="color:#ffd02b; display:block; margin-bottom:4px;">★ 完全版 #12（図解5枚・1.4万字）</strong>
+        14日間でADHD脳のOSを再設計する実践設計図（¥10,000 → 読み放題）
+      </a>
+    </div>
+    <div class="actions" style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a class="btn" href="https://note.com/adhd_nou/membership" target="_blank" rel="noopener" style="background: #ffd02b; color: #16241d; text-decoration: none; padding: 13px 26px; font-size: 14px;">初月無料で全31本を読み放題にする →</a>
+      <a class="btn" href="https://note.com/adhd_nou" target="_blank" rel="noopener" style="background: rgba(255,255,255,0.16); color: #fff; border:1px solid rgba(255,255,255,0.3); text-decoration: none; padding: 13px 20px; font-size: 13px;">記事一覧を見る</a>
+    </div>
+  </section>
+
+  <footer>
+    らむ（@adhd_nou）｜5大無料キット専用ポータル（<a href="https://note.com/adhd_nou/membership" target="_blank" rel="noopener" style="color: var(--accent);">noteメンバーシップ</a> / <a href="https://note.com/adhd_nou" target="_blank" rel="noopener" style="color: var(--accent);">note</a> / <a href="https://www.threads.com/@adhd_nou" target="_blank" rel="noopener" style="color: var(--accent);">Threads</a> / <a href="https://x.com/adhd_nou" target="_blank" rel="noopener" style="color: var(--accent);">X</a> / <a href="https://www.youtube.com/@adhd_nou" target="_blank" rel="noopener" style="color: var(--accent);">YouTube</a>）
+  </footer>
+</div>
+
+<script>
+const PROMPTS = [
+  {
+    title: '01｜頭の中のモヤモヤを「今日やる3つ」に絞る',
+    text: '今から頭の中にあるタスクや気になっていることを整理せずに貼り付けます。\n以下のルールで整理してください。\n1. 「今日やることは最大3つ」に絞る\n2. 残りは「明日以降でOK」「やらなくていいかも」に分ける\n3. 最初の1つについて、5分で終わる最小の第一歩を1行で教えて\n\n【貼り付け】\n（ここに箇条書きや音声入力メモを貼る）'
+  },
+  {
+    title: '02｜先延ばしタスクを「2分で動けるサイズ」に分解する',
+    text: '次の作業が重くて手をつけられません。\n気合いゼロでも最初の2分で動けるように、5〜7個の超細かいステップに分解してください。\n1ステップ目は「パソコンを開く」「アプリを開く」レベルまで小さくしてください。\n\n【手をつけられない作業】\n（例：確定申告の領収書整理／返信していないメール）'
+  },
+  {
+    title: '03｜返信が重いメッセージの下書きを3秒で作る',
+    text: '次の相手への返信が心理的に重くて先延ばしになっています。\n丁寧で角が立たず、長すぎない返信文を「やわらかめ」「簡潔」の2パターン作ってください。\n\n【相手との関係】\n【伝えたい要点】\n【遅れた場合のお詫びが必要か】はい / いいえ'
+  },
+  {
+    title: '04｜出かける前の持ち物チェックを10秒で作る',
+    text: 'これから次の用事で出かけます。\n忘れ物がないように、玄関で30秒で確認できるチェックリストを8項目以内で作ってください。\n「絶対に忘れてはいけない3つ」を先頭に置いてください。\n\n【今日の用事・行き先・天気】'
+  },
+  {
+    title: '05｜散らかった部屋を「10分だけ」片づける手順',
+    text: '部屋が散らかっていてどこから手をつければいいか分かりません。\n今日は10分だけ動きます。見た目が一番スッキリする順番で、タイマー10分ぶんの具体的な指示を3ステップで出してください。\n\n【今の部屋の状態】\n（例：テーブルの上に紙と服、床にカバンがある）'
+  },
+  {
+    title: '06｜やりかけ作業が同時進行でパンクしたときの復旧',
+    text: '今、複数の作業が途中で止まって頭がパンクしています。\n一番「放置すると困るもの」から順番をつけて、今この15分で集中する1つだけ決めてください。他を後回しにしていい理由も1行添えて安心させてください。\n\n【やりかけリスト】'
+  },
+  {
+    title: '07｜注意されて落ち込んだ言葉を「事実と感情」に分ける',
+    text: '今日あった出来事が頭から離れず落ち込んでいます。\nアドバイスや説教はせず、次の文章を「客観的な事実」と「自分が想像している不安」の2つに静かに分けて整理してください。\n\n【起きたこと】'
+  },
+  {
+    title: '08｜買い物・サブスクの衝動買いを30秒でクールダウン',
+    text: '今すごく欲しいものがあります。勢いで買う前に冷静になりたいので、次の3点だけ短く質問してください。\n1. すでに似たものを家に持っていないか\n2. 1週間後も同じ熱量で使いそうか\n3. 今日買わないと本当に困るか\n\n【欲しいもの・金額】'
+  },
+  {
+    title: '09｜翌朝のバタバタを防ぐ「夜2分リセット計画」',
+    text: '明日の予定は次の通りです。\n明日の朝に慌てないために、今夜2分だけやっておくと一番効く準備を3つだけ選んで教えてください。\n\n【明日の予定・家を出る時刻】'
+  },
+  {
+    title: '10｜1日の終わりに「できたこと3つ」を拾い上げる',
+    text: '今日はあまり進まなかった気がして自己嫌悪しています。\n次のメモから「小さくても今日ちゃんとやったこと」を3つ見つけて、大げさすぎない自然な言葉でまとめてください。\n\n【今日やったこと・起きたこと】'
+  },
+  {
+    title: '11｜【Claude Code用】最初に渡す「暴走防止3ルール」',
+    text: 'これからあなたにPC内のファイル整理や事務作業を任せます。\n必ず以下の3ルールを守ってください。\n1. 原本ファイルの削除（rm / del）は禁止。必ず別フォルダへ移動またはコピーで作業する。\n2. 実際に移動・リネームする前に、変更前→変更後の一覧プレビューを見せて確認を取る。\n3. 途中でエラーが2回続いたら無理に続けず、状況を日本語で1行にまとめて止める。'
+  },
+  {
+    title: '12｜【Claude Code用】領収書・スクショを一括整理してCSV化',
+    text: 'このフォルダ内にある領収書PDFとスクショを確認してください。\n原本は残したまま「_整理済み」フォルダを作成し、「YYYYMMDD_店名_金額.pdf」の形式でコピー＆リネームし、さらに一覧をまとめた「summary.csv」（日付・店名・金額・カテゴリ）を作成してください。\n実行前にまず対象件数と最初の5件のリネーム案だけ見せてください。'
+  }
+];
+
+const promptList = document.getElementById('prompt-list');
+PROMPTS.forEach((p, idx) => {
+  const div = document.createElement('div');
+  div.className = 'prompt-item';
+  div.innerHTML = `
+    <div class="prompt-head">
+      <div class="prompt-title">${p.title}</div>
+      <button class="btn" type="button" data-copy="${idx}">コピー</button>
+    </div>
+    <pre class="prompt-box"></pre>
+  `;
+  div.querySelector('pre').textContent = p.text;
+  div.querySelector('button').addEventListener('click', async (e) => {
+    try {
+      await navigator.clipboard.writeText(p.text);
+      e.target.textContent = 'コピーしました！';
+      setTimeout(() => { e.target.textContent = 'コピー'; }, 1600);
+    } catch {
+      alert('コピーに失敗しました。枠内を選択してコピーしてください。');
+    }
+  });
+  promptList.appendChild(div);
+});
+
+// Diag logic
+const diagBoxes = document.querySelectorAll('#diag-grid input[type="checkbox"]');
+const diagResult = document.getElementById('diag-result');
+function updateDiag() {
+  const counts = { A: 0, B: 0, C: 0 };
+  const state = [];
+  diagBoxes.forEach((cb, i) => {
+    state.push(cb.checked);
+    if (cb.checked) counts[cb.dataset.cat]++;
+  });
+  localStorage.setItem('adhd_kit_diag', JSON.stringify(state));
+  const total = counts.A + counts.B + counts.C;
+  if (total === 0) {
+    diagResult.innerHTML = 'チェックを入れると、最初に試すとラクになりやすい特典を自動で表示します。';
+    return;
+  }
+  const top = Object.entries(counts).sort((a,b) => b[1] - a[1])[0][0];
+  const map = {
+    A: '<strong>おすすめスタート：特典01「音声・メモ丸投げAIプロンプト10選」</strong><br>頭の中で抱える負担が一番大きい状態です。まずはプロンプト01か02を1回だけコピペして、AIに「今日やる3つ」を出させてみてください。',
+    B: '<strong>おすすめスタート：特典02「3場面チェック表」＆ 特典03「逆算タイムブロック」</strong><br>持ち物と時間感覚で消耗しやすい状態です。まずは次の予定を特典03の逆算ツールに入れて、アラームを1つだけセットしてみてください。',
+    C: '<strong>おすすめスタート：特典04「頭のリセット手順カード」</strong><br>気疲れと切り替えの負担が大きい状態です。しんどい夜は頑張ろうとせず、特典04の3ステップだけ書き出して「今夜は終了」にする習慣から試してみてください。'
+  };
+  diagResult.innerHTML = `チェック合計：<strong>${total} / 15項目</strong>（A:${counts.A} / B:${counts.B} / C:${counts.C}）<br><br>${map[top]}`;
+}
+try {
+  const saved = JSON.parse(localStorage.getItem('adhd_kit_diag') || '[]');
+  diagBoxes.forEach((cb, i) => { if (saved[i]) cb.checked = true; });
+} catch {}
+diagBoxes.forEach(cb => cb.addEventListener('change', updateDiag));
+updateDiag();
+window.resetDiag = () => {
+  diagBoxes.forEach(cb => cb.checked = false);
+  updateDiag();
+};
+
+// Routine checkboxes
+const rBoxes = document.querySelectorAll('#routine-grid input[type="checkbox"]');
+function saveRoutine() {
+  const obj = {};
+  rBoxes.forEach(cb => { obj[cb.dataset.r] = cb.checked; });
+  localStorage.setItem('adhd_kit_routine', JSON.stringify(obj));
+}
+try {
+  const saved = JSON.parse(localStorage.getItem('adhd_kit_routine') || '{}');
+  rBoxes.forEach(cb => { if (saved[cb.dataset.r]) cb.checked = true; });
+} catch {}
+rBoxes.forEach(cb => cb.addEventListener('change', saveRoutine));
+window.resetRoutine = () => {
+  rBoxes.forEach(cb => cb.checked = false);
+  saveRoutine();
+};
+
+// Reverse Timeblock Calculator
+function fmtMin(totalMin) {
+  let m = ((totalMin % 1440) + 1440) % 1440;
+  const hh = String(Math.floor(m / 60)).padStart(2, '0');
+  const mm = String(m % 60).padStart(2, '0');
+  return `${hh}:${mm}`;
+}
+function calcTime() {
+  const val = document.getElementById('t-target').value || '14:00';
+  const [h, m] = val.split(':').map(Number);
+  const target = h * 60 + m;
+  const move = Number(document.getElementById('t-move').value || 0);
+  const prep = Number(document.getElementById('t-prep').value || 0);
+  const buf = Number(document.getElementById('t-buf').value || 0);
+
+  const arrive = target - buf;
+  const leave = arrive - move;
+  const check = leave - 5;
+  const startPrep = check - prep;
+
+  document.getElementById('tl-out').innerHTML = `
+    <div class="tl-row"><span>この時刻までは「予定のことを忘れて自由時間」でOK</span><span class="tl-time">〜 ${fmtMin(startPrep)}</span></div>
+    <div class="tl-row"><span>アラーム①｜身支度・準備スタート</span><span class="tl-time">${fmtMin(startPrep)}</span></div>
+    <div class="tl-row"><span>アラーム②｜玄関で30秒チェック（鍵・財布・スマホ）</span><span class="tl-time">${fmtMin(check)}</span></div>
+    <div class="tl-row"><span>家を出る時刻（移動 ${move}分）</span><span class="tl-time">${fmtMin(leave)}</span></div>
+    <div class="tl-row"><span>到着目安（安心バッファ ${buf}分前）</span><span class="tl-time">${fmtMin(arrive)}</span></div>
+    <div class="tl-row"><span>約束の時刻</span><span class="tl-time">${fmtMin(target)}</span></div>
+  `;
+}
+['t-target','t-move','t-prep','t-buf'].forEach(id => {
+  document.getElementById(id).addEventListener('input', calcTime);
+});
+calcTime();
+
+// Reset card
+window.copyReset = async () => {
+  const f = document.getElementById('r-fact').value.trim() || '（未記入）';
+  const s = document.getElementById('r-story').value.trim() || '（未記入）';
+  const n = document.getElementById('r-next').value.trim() || '（未記入）';
+  const txt = `【頭のリセットメモ】\n■ 起きた事実：\n${f}\n\n■ 頭の中で足した不安：\n${s}\n\n■ 明日の小さな一歩：\n${n}\n\n→ 今夜はこれで終了！`;
+  try {
+    await navigator.clipboard.writeText(txt);
+    alert('整理メモをコピーしました。今夜はこれで一区切りにしましょう。');
+  } catch {
+    alert('コピーできませんでした。');
+  }
+};
+window.clearReset = () => {
+  ['r-fact','r-story','r-next'].forEach(id => document.getElementById(id).value = '');
+};
+</script>
+</body>
+</html>
